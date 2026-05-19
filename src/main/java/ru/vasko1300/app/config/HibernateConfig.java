@@ -22,7 +22,7 @@ public class HibernateConfig {
     public DataSource dataSource() {
         DriverManagerDataSource dataSource = new DriverManagerDataSource();
         dataSource.setDriverClassName("com.mysql.cj.jdbc.Driver");
-        dataSource.setUrl("jdbc:mysql://localhost:3306/pp231?createDatabaseIfNotExist=true");
+        dataSource.setUrl("jdbc:mysql://localhost:3306/pp231?createDatabaseIfNotExist=true&useUnicode=true&characterEncoding=UTF-8");
         dataSource.setUsername("root");
         dataSource.setPassword("132435");
         return dataSource;
@@ -39,6 +39,9 @@ public class HibernateConfig {
         jpaProperties.setProperty("hibernate.show_sql", "true");
         jpaProperties.setProperty("hibernate.format_sql", "true");
         jpaProperties.setProperty("hibernate.hbm2ddl.auto", "update");
+        jpaProperties.setProperty("hibernate.connection.characterEncoding", "UTF-8");
+        jpaProperties.setProperty("hibernate.connection.useUnicode", "true");
+        jpaProperties.setProperty("hibernate.connection.charSet", "UTF-8");
         factoryBean.setJpaProperties(jpaProperties);
         return factoryBean;
     }
