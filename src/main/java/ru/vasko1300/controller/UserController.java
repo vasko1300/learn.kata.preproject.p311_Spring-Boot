@@ -1,21 +1,25 @@
-package ru.vasko1300.web.controller;
+package ru.vasko1300.controller;
 
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
-import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
-import ru.vasko1300.app.model.User;
-import ru.vasko1300.app.service.UserService;
+import ru.vasko1300.model.User;
+import ru.vasko1300.service.UserService;
 
 @Controller
 public class UserController {
+    private final String appName;
     private final UserService userService;
 
-    public UserController(UserService userService) {
+    public UserController(
+            UserService userService,
+            @Value("@{spring.application.name}") String appName) {
         this.userService = userService;
+        this.appName = appName;
     }
 
     @GetMapping({"/", "users"})

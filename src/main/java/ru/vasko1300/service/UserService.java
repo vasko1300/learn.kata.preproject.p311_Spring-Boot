@@ -1,6 +1,6 @@
-package ru.vasko1300.app.service;
+package ru.vasko1300.service;
 
-import ru.vasko1300.app.model.User;
+import ru.vasko1300.model.User;
 
 import java.util.List;
 

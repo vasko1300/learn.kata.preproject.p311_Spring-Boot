@@ -1,4 +1,4 @@
-package ru.vasko1300.app.model;
+package ru.vasko1300.model;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
