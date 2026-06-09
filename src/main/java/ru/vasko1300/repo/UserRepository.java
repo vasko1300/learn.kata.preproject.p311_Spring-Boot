@@ -1,7 +1,17 @@
 package ru.vasko1300.repo;
 
-import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 import ru.vasko1300.model.User;
 
-public interface UserRepository extends JpaRepository<User, Long> {
+import java.util.List;
+import java.util.Optional;
+
+public interface UserRepository {
+    void save(User user);
+
+    void deleteById(Long id);
+
+    List<User> findAll();
+
+    Optional<User> findById(Long id);
 }

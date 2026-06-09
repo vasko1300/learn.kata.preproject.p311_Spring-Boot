@@ -1,17 +1,15 @@
 package ru.vasko1300.service;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-import ru.vasko1300.repo.UserRepository;
 import ru.vasko1300.model.User;
+import ru.vasko1300.repo.UserRepository;
 
 import java.util.List;
 
 @Service
 public class UserServiceImpl implements UserService {
     private final UserRepository userRepo;
-    @Autowired
     public UserServiceImpl(UserRepository userRepo) {
         this.userRepo = userRepo;
     }
